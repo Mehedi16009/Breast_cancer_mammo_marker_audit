@@ -1,0 +1,7 @@
+decision,class_name,participant_count
+include,non_malignant,56
+include,malignant,22
+exclude,non_malignant,116
+exclude,malignant,112
+pending,non_malignant,27
+pending,malignant,16

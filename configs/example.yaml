@@ -1,0 +1,13 @@
+# Path template for the scripts' matching command-line options.
+# Edit these paths for your workstation. The scripts read CLI flags directly;
+# this file is a documented configuration map and is not auto-loaded.
+data_root: /path/to/CBIS-DDSM/archive
+prior_manifest: null  # Optional verified local crosswalk; Stage 1 rebuilds it if omitted.
+protocol_lock: configs/protocol_lock_v1.json
+paths:
+  stage1_dir: runs/stage1
+  heldout_review_dir: runs/stage2/heldout_eligibility_v1
+  validation_dir: runs/stage2/heldout_eligibility_v1/validation
+  model_dir: runs/stage3/model_comparisons_20261105
+  evaluation_dir: runs/stage4/locked_evaluation
+  aggregate_dir: results/aggregate

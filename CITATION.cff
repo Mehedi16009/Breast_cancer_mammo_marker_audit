@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite the software and the CBIS-DDSM dataset separately."
+title: "Breast Cancer Mammography Marker Audit"
+authors:
+  - family-names: Hasan
+    given-names: Mehedi
+abstract: >-
+  Exploratory mammography AI reliability study using marker redraws, matched
+  sham edits, and participant-disjoint evaluation on CBIS-DDSM.
+license: MIT
+repository-code: "https://github.com/Mehedi16009/Breast_cancer_mammo_marker_audit"

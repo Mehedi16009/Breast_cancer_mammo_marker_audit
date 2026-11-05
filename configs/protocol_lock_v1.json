@@ -1,0 +1,64 @@
+{
+  "protocol_id": "same-mammogram-different-marker-v1",
+  "locked_at_utc": "2026-11-05T04:22:47.689829+00:00",
+  "status": "rules frozen after passing development edit checks; held-out eligibility audit pending; no classifier predictions read",
+  "development_evidence": {
+    "approved_cases": 9,
+    "participant_count": 9,
+    "marker_edit_and_sham_protected_pixels_identical_native_and_224": true,
+    "marker_edit_preserves_reviewer_confirmed_side_and_view_text": true,
+    "sham_preserves_original_marker_pixels": true,
+    "sham_to_marker_l1_ratio_native_range": [
+      0.9,
+      0.98
+    ],
+    "sham_to_marker_l1_ratio_224_range": [
+      1.003,
+      1.08
+    ],
+    "sham_box_same_native_width_height_as_marker_box": true,
+    "comparison_artifact": "runs/stage2/protocol_development_v1/development_edit_comparison_sheet.png",
+    "preview_artifact": "runs/stage2/review_lock/preview/M007_preview_triptych.png"
+  },
+  "intervention": {
+    "marker_edit": "In approved off-tissue marker box, fill with median surrounding background and render the exact reviewer-confirmed side/view transcription horizontally using a scalable sans-serif font. Keep all pixels outside the approved box unchanged.",
+    "sham_edit": "In a text-free, same-size off-tissue background box, add a smooth feathered low-frequency luminance field with amplitude tuned so the sham/original L1 ratio against the marker-edit/original L1 is within 0.8-1.2 at native and bilinear 224x224 resolution. Do not touch marker pixels.",
+    "protected_region": "Conservative Otsu largest-component tissue mask dilated by three pixels at the audit scale, checked at native and 224x224. Both edit boxes must have zero overlap; protected breast pixels must be exactly equal before/after both edits at native and after bilinear 224x224 resize.",
+    "sham_region": "Automatically select a dark, text-free same-size box with zero conservative tissue-mask overlap at native and 224x224 and separation from the marker box; human review is required before use."
+  },
+  "held_out_eligibility": {
+    "split": "test",
+    "manifest": "runs/stage1/frozen_image_manifest.csv",
+    "candidate_unit": "one image per distinct participant, selected before image inspection by the lexicographically smallest SHA256 of seed|participant_id|jpeg_path",
+    "selection_seed": 202608,
+    "participant_pathology_class": "maximum binary_label across that participant\u2019s test manifest rows (1=malignant, 0=non-malignant); mixed-label participants are recorded separately as mixed and count as malignant for the planning tally, consistent with Stage 2 development sampling.",
+    "eligibility_conditions": [
+      "A complete marker is burned into the selected JPEG pixels and is readable by reviewer.",
+      "Visible laterality and view explicitly match frozen manifest metadata.",
+      "Reviewer transcribes the visible text and confirms there is no conflicting or ambiguous meaning.",
+      "The marker region contains no clip or lesion annotation.",
+      "A reviewer-approved half-open integer xyxy box encloses all marker pixels and is wholly outside the conservative breast-tissue region at native and 224x224 resolutions.",
+      "The marker remains present/readable after full-frame bilinear resize to 224x224; proposed box occupies at least one model input pixel.",
+      "A separate human-checked, text-free sham box can be placed outside tissue at both resolutions and matched to marker-edit L1 within 0.8-1.2 at both resolutions.",
+      "Only one image per distinct participant is counted; no participant appears in more than one split."
+    ],
+    "independence": "Candidate selection and eligibility review occur before any malignancy model prediction is generated or read. Eligibility artifacts must not contain model scores.",
+    "planning_target": {
+      "participants_total": 171,
+      "participants_per_class_minimum": 30,
+      "classes": {
+        "0": "non-malignant/benign",
+        "1": "malignant"
+      }
+    },
+    "decision": "If all targets are met, continue the prespecified locked evaluation; otherwise report feasibility shortfall and restrict any trained analysis to exploratory status."
+  },
+  "provenance_sha256": {
+    "stage1_manifest": "70d229d5e99e15c593fc402598f799413510cca3dc1133ea804be02135565be2",
+    "approved_development_boxes": "cd7f86597a53d090f6feba17975d4f7a8f37519e576c05c1638e8ef2251f821f",
+    "development_comparison": "35d2f3ebbda57b527ac76777501cf947bba3b1c0c5f1da4e9f90726370aa63db",
+    "edit_protocol_code": "ce6d43b0039a2bca0674e476da2dc7e53161be7ec514ff8de7b2f46e85b739e6",
+    "preview_verification": "a147e87c6eca4767a18c1b307389623560175e8d13b061045e84d2b3a1a7d8f3"
+  },
+  "held_out_predictions_read": false
+}

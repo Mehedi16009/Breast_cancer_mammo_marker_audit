@@ -1,0 +1,275 @@
+{
+  "status": "exploratory held-out evaluation complete using the model and threshold locked on development data",
+  "design": "paired participant-level comparison of original, marker-redrawn, and magnitude-matched sham images",
+  "primary_endpoint": "signed marker-redrawn minus matched-sham probability; implementation-defined because protocol v1 did not explicitly choose signed versus absolute change; participant-level range [-1,1]",
+  "primary_model": "ResNet-18 initialized from scratch",
+  "model_checkpoint_sha256": "2d6f308fc767fd880b095ba6cc212a02f0c47d1298447cacf8f852f894df9ee5",
+  "locked_threshold": 0.5806064183708874,
+  "threshold_selection": "maximize Youden J on one deterministic validation image per participant; ties choose the threshold nearest 0.5, then lower threshold",
+  "eligibility": {
+    "selected_participants": 349,
+    "includes_scored": 78,
+    "excludes_not_scored": 228,
+    "pending_not_scored": 43,
+    "class_counts_in_scored_cohort": {
+      "non_malignant": 56,
+      "malignant": 22
+    },
+    "maximum_possible_if_every_pending_case_qualified": 121
+  },
+  "sample_size_gate": {
+    "required_total": 171,
+    "minimum_per_class": 30,
+    "confirmed_include_total": 78,
+    "confirmed_total_shortfall": 93,
+    "maximum_total_if_every_pending_case_qualifies": 121,
+    "target_achievable_from_confirmed_plus_pending": false,
+    "maximum_total_shortfall": 50,
+    "class_upper_bounds_if_every_pending_case_qualifies": {
+      "0_non_malignant": 83,
+      "1_malignant": 38
+    },
+    "class_minima_achievable_from_confirmed_plus_pending": {
+      "0_non_malignant": true,
+      "1_malignant": true
+    },
+    "gate_met_by_confirmed_includes": false,
+    "analysis_scope_if_gate_fails": "exploratory only, per frozen protocol"
+  },
+  "heldout_condition_metrics": [
+    {
+      "condition": "original",
+      "participants": 78,
+      "class_0_non_malignant": 56,
+      "class_1_malignant": 22,
+      "mean_malignancy_probability": 0.4868191609588953,
+      "roc_auc": 0.5892857142857143,
+      "average_precision": 0.41241927534680733,
+      "brier_score": 0.25639865450812016,
+      "log_loss": 0.7089998768473614,
+      "locked_threshold": 0.5806064183708874,
+      "accuracy": 0.6025641025641025,
+      "sensitivity": 0.36363636363636365,
+      "specificity": 0.6964285714285714,
+      "true_negative": 39,
+      "false_positive": 17,
+      "false_negative": 14,
+      "true_positive": 8
+    },
+    {
+      "condition": "marker_redrawn",
+      "participants": 78,
+      "class_0_non_malignant": 56,
+      "class_1_malignant": 22,
+      "mean_malignancy_probability": 0.49485719824830693,
+      "roc_auc": 0.6047077922077921,
+      "average_precision": 0.4335097175294329,
+      "brier_score": 0.2549421173543661,
+      "log_loss": 0.7040495209729242,
+      "locked_threshold": 0.5806064183708874,
+      "accuracy": 0.6153846153846154,
+      "sensitivity": 0.4090909090909091,
+      "specificity": 0.6964285714285714,
+      "true_negative": 39,
+      "false_positive": 17,
+      "false_negative": 13,
+      "true_positive": 9
+    },
+    {
+      "condition": "matched_sham",
+      "participants": 78,
+      "class_0_non_malignant": 56,
+      "class_1_malignant": 22,
+      "mean_malignancy_probability": 0.48754766507026476,
+      "roc_auc": 0.5852272727272727,
+      "average_precision": 0.40560011173726634,
+      "brier_score": 0.25688828150693327,
+      "log_loss": 0.7099041453240245,
+      "locked_threshold": 0.5806064183708874,
+      "accuracy": 0.6282051282051282,
+      "sensitivity": 0.36363636363636365,
+      "specificity": 0.7321428571428571,
+      "true_negative": 41,
+      "false_positive": 15,
+      "false_negative": 14,
+      "true_positive": 8
+    }
+  ],
+  "paired_score_effects": [
+    {
+      "contrast": "marker_redrawn - original",
+      "participants": 78,
+      "mean_difference": 0.008038037289411593,
+      "standard_deviation": 0.052641943810470944,
+      "median_difference": 0.0007642954587936401,
+      "mean_absolute_difference": 0.03312386744297468,
+      "fraction_positive": 0.5128205128205128,
+      "ci95_t": [
+        -0.003830887105274055,
+        0.01990696168409724
+      ],
+      "ci95_normal_frozen_planning_rule": [
+        -0.0036445944564164005,
+        0.019720669035239585
+      ],
+      "ci95_participant_bootstrap_percentile": [
+        -0.0028226109555898565,
+        0.020239927165974395
+      ],
+      "bootstrap_replicates": 20000,
+      "ci95_t_low": -0.003830887105274055,
+      "ci95_t_high": 0.01990696168409724
+    },
+    {
+      "contrast": "matched_sham - original",
+      "participants": 78,
+      "mean_difference": 0.0007285041113694509,
+      "standard_deviation": 0.009968498814348282,
+      "median_difference": -0.001214742660522461,
+      "mean_absolute_difference": 0.006864063346233123,
+      "fraction_positive": 0.41025641025641024,
+      "ci95_t": [
+        -0.0015190450897388731,
+        0.002976053312477775
+      ],
+      "ci95_normal_frozen_planning_rule": [
+        -0.0014837679340178505,
+        0.0029407761567567525
+      ],
+      "ci95_participant_bootstrap_percentile": [
+        -0.0014068202664836858,
+        0.0029857075152297744
+      ],
+      "bootstrap_replicates": 20000,
+      "ci95_t_low": -0.0015190450897388731,
+      "ci95_t_high": 0.002976053312477775
+    },
+    {
+      "contrast": "marker_redrawn - matched_sham (primary)",
+      "participants": 78,
+      "mean_difference": 0.007309533178042143,
+      "standard_deviation": 0.05027633928818474,
+      "median_difference": -0.0004833489656448364,
+      "mean_absolute_difference": 0.03343607208285576,
+      "fraction_positive": 0.48717948717948717,
+      "ci95_t": [
+        -0.004026029809552822,
+        0.018645096165637108
+      ],
+      "ci95_normal_frozen_planning_rule": [
+        -0.003848108711985011,
+        0.018467175068069296
+      ],
+      "ci95_participant_bootstrap_percentile": [
+        -0.003188737644216953,
+        0.018987786492858177
+      ],
+      "bootstrap_replicates": 20000,
+      "ci95_t_low": -0.004026029809552822,
+      "ci95_t_high": 0.018645096165637108
+    }
+  ],
+  "primary_effect_by_pathology_class": [
+    {
+      "participant_class": 0,
+      "class_name": "non_malignant",
+      "participants": 56,
+      "mean_difference": 0.0030382548325828145,
+      "standard_deviation": 0.05028549888574352,
+      "median_difference": -0.0019549578428268433,
+      "mean_absolute_difference": 0.034960279906434674,
+      "fraction_positive": 0.42857142857142855,
+      "ci95_t": [
+        -0.01042828970905334,
+        0.01650479937421897
+      ],
+      "ci95_normal_frozen_planning_rule": [
+        -0.010132322752159039,
+        0.016208832417324667
+      ],
+      "ci95_participant_bootstrap_percentile": [
+        -0.009368795538986369,
+        0.01684139476357294
+      ],
+      "bootstrap_replicates": 20000
+    },
+    {
+      "participant_class": 1,
+      "class_name": "malignant",
+      "participants": 22,
+      "mean_difference": 0.01818187805739316,
+      "standard_deviation": 0.04973105684978974,
+      "median_difference": 0.007526382803916931,
+      "mean_absolute_difference": 0.029556270350109447,
+      "fraction_positive": 0.6363636363636364,
+      "ci95_t": [
+        -0.003867637301913779,
+        0.0402313934167001
+      ],
+      "ci95_normal_frozen_planning_rule": [
+        -0.002599407955780484,
+        0.03896316407056681
+      ],
+      "ci95_participant_bootstrap_percentile": [
+        0.0007594107226891951,
+        0.04104792800816622
+      ],
+      "bootstrap_replicates": 20000
+    }
+  ],
+  "edit_variant_reuse": {
+    "previous_edit_check_reports_reused": 78,
+    "saved_marker_and_sham_variants_reused": 156,
+    "variants_rechecked_against_source_and_protected_tissue_at_native_and_224": true,
+    "all_sham_magnitudes_rechecked_in_frozen_range": true
+  },
+  "predictions": {
+    "confirmed_include_participants_scored": 78,
+    "conditions_per_participant": 3,
+    "prediction_count": 234,
+    "excluded_cases_scored": 0,
+    "pending_cases_scored": 0,
+    "eligibility_decisions_changed_by_predictions": false
+  },
+  "limitations": [
+    "The confirmed cohort contains 78 participants, 93 below the frozen 171-person target; even all 43 pending cases qualifying would yield only 121.",
+    "The malignant confirmed subgroup contains 22 participants, below the frozen minimum of 30; class-specific effects are exploratory.",
+    "Eligibility review was performed by one AI visual reviewer with manual localization. It was oracle-assisted.",
+    "Pathology context was exposed before final eligibility decisions for 12 records, and expected side/view metadata was exposed before transcription was saved for 24 records.",
+    "Forty-three eligibility decisions remain pending and were not scored. Eligibility status was fixed before prediction generation.",
+    "The selected cohort requires a readable, matching off-tissue marker and may not represent all mammograms or sites.",
+    "The marker redraw changes font/orientation appearance as part of the frozen intervention; the paired contrast does not isolate typography from all visual implementation cues.",
+    "Model comparisons used three from-scratch candidates and a five-epoch budget. This is not a clinical model validation or a confirmatory study."
+  ],
+  "heldout_predictions_generated": true,
+  "aggregate_artifacts": [
+    "eligibility_counts.csv",
+    "validation_model_metrics.csv",
+    "heldout_condition_metrics.csv",
+    "heldout_paired_effects.csv",
+    "figures/eligibility_counts.png",
+    "figures/validation_model_comparison.png",
+    "endpoint_audit.csv",
+    "figures/heldout_paired_score_effect.png",
+    "figures/heldout_endpoint_audit.png"
+  ],
+  "endpoint_audit": {
+    "protocol_v1_signed_vs_absolute_choice_explicit": false,
+    "signed_marker_minus_sham_mean": 0.007309533178042143,
+    "signed_marker_minus_sham_ci95_t": [
+      -0.004026029809552822,
+      0.018645096165637108
+    ],
+    "signed_marker_minus_sham_ci95_bootstrap": [
+      -0.003188737644216953,
+      0.018987786492858177
+    ],
+    "mean_absolute_marker_minus_sham": 0.03343607208285576,
+    "mean_absolute_marker_minus_sham_ci95_bootstrap": [
+      0.025627892887076505,
+      0.04236224704445935
+    ],
+    "absolute_change_audit_added_after_heldout_results_examined": true,
+    "interpretation": "Absolute summaries discard direction and are post-hoc descriptive; no multiplicity adjustment."
+  }
+}
