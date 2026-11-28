@@ -1,0 +1,11 @@
+measure,value,unit,interpretation
+validation_participants,244,participants,Frozen one-image-per-participant validation cohort; no held-out test images
+non_malignant,125,participants,Participant-level frozen label
+malignant,119,participants,Participant-level frozen label
+original_model_input_pixel_difference,0,pixels per image,Extension original condition exactly matches existing 224x224 bilinear preprocessing
+mean_changed_pixels_clahe,49573.684426229505,224x224 pixels,Mean number of pixel locations differing from original across the 244 development images
+mean_changed_pixels_padded_0,25448.79098360656,224x224 pixels,Mean number of pixel locations differing from original across the 244 development images
+mean_changed_pixels_rotation_-5,25656.631147540982,224x224 pixels,Mean number of pixel locations differing from original across the 244 development images
+mean_changed_pixels_rotation_+5,25701.573770491803,224x224 pixels,Mean number of pixel locations differing from original across the 244 development images
+mean_intensity_sum_ratio_rotation_-5_vs_padded_0,0.9955596053046035,ratio,"Mean resized-pixel sum ratio; near one indicates small aggregate intensity change under interpolation, not anatomical equality"
+mean_intensity_sum_ratio_rotation_+5_vs_padded_0,0.9955609486420205,ratio,"Mean resized-pixel sum ratio; near one indicates small aggregate intensity change under interpolation, not anatomical equality"

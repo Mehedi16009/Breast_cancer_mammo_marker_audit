@@ -1,0 +1,2 @@
+# Install in the existing project environment after its base requirements.
+opencv-python-headless==4.14.0.94

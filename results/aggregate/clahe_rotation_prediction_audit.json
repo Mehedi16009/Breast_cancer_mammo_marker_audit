@@ -1,0 +1,12 @@
+{
+  "status": "saved predictions reconciled with aggregate CSV and run JSON",
+  "participant_count": 244,
+  "prediction_ids_aligned_between_models": true,
+  "labels_identical_between_models": true,
+  "condition_rows_reconciled": 10,
+  "all_point_estimates_recomputed_from_predictions": true,
+  "saved_csv_confidence_intervals_match_run_json": true,
+  "additional_paired_bootstrap_replicates": 2000,
+  "additional_paired_bootstrap_seed": 20261128,
+  "heldout_images_or_scores_accessed": false
+}

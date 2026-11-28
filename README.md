@@ -28,6 +28,21 @@ The evaluation implementation reported the signed mean `p(marker redraw) - p(sha
 
 After held-out results were examined, an absolute-change audit was added. Mean `|p(marker redraw) - p(sham)|` was 0.03344; mean absolute movement from original was 0.03312 for marker redraw and 0.00686 for sham. These post-hoc summaries discard direction, have no multiplicity adjustment, and do not replace the signed contrast. Marker-removal and consistency-training comparisons were not completed.
 
+## CLAHE and digital-rotation extension
+
+Completed on the frozen **244-person validation cohort** (125 non-malignant, 119 malignant), not on a new test cohort. The extension evaluates the exact locked Stage 3 ResNet-18 (seed 20261105, SHA256 `2d6f…9ee5`) and standard SimSiam-fine-tuned ResNet-18 (seed 20261110, SHA256 `eb55…70d4`). A newer seed-20261110 scratch checkpoint (`21bb…7178`) was not scored in Stage 6.
+
+The primary movement references are CLAHE and padded 0° vs original, and ±5° rotations vs padded 0°. The zero-angle padded condition changed predictions substantially: 14.24 pp / 17.54 pp mean absolute movement and 31.6% / 40.6% decision flips for the two models. It changes canvas, scale, margins, and interpolation; it is not a neutral identity transformation. Thus the ±5° results are incremental to this altered geometry. Direct comparisons with original images remain in the detailed tables.
+
+![CLAHE and rotation validation comparison](results/aggregate/figures/clahe_rotation_validation_comparison.png)
+
+All comparisons use the same 244 participants. Cross-model differences and their confidence intervals are paired by participant. SimSiam had lower mean absolute movement than the locked model by 0.95 pp for CLAHE and by 6.51/6.70 pp for −5°/+5° rotations relative to padded 0°. However, paired AUROC-difference intervals cross zero for CLAHE and both rotations. No noninferiority margin was prespecified, so no discrimination-preservation claim is made. These validation-reuse results are exploratory.
+
+See [`docs/contrast_rotation_extension.md`](docs/contrast_rotation_extension.md) for both models × all five conditions, direct-original movement and AUROC effects, paired cross-model tables, exact hashes/thresholds, and commands. [`results/aggregate/final_report.md`](results/aggregate/final_report.md) combines the extension with the original 78-person held-out marker audit. `src/stage6_audit_predictions.py` reconciles saved predictions with the saved aggregates and generates the paired tables/figure.
+
+Exact reproduction requires private local CBIS-DDSM JPEGs, the frozen manifest and 244-person cohort provenance, the Stage 3 and SimSiam checkpoints/reports, and saved per-participant predictions/run aggregates. These private files are intentionally not published. The pending 15-pair Marker-Aware pilot is separate from this completed extension; independent human confirmation remains outstanding and the original 97-pair gate is unmet. Marker-removal and consistency-training comparisons remain unrun.
+
+
 ## Installation and tested environment
 
 The saved project environment was macOS 15.2, Apple Silicon, Python 3.12.4. The pinned direct dependencies are in `requirements.txt`; `requirements-lock.txt` records the full installed package set from that environment. A clean temporary environment installed `requirements.txt` successfully, passed `pip check`, and ran the synthetic smoke test.
@@ -204,23 +219,28 @@ Breast_cancer_mammo_marker_audit/
 ├── CITATION.cff
 ├── .gitignore
 ├── requirements.txt
+├── requirements-extra-credit.txt
 ├── requirements-lock.txt
 ├── configs/
 │   ├── example.yaml
 │   └── protocol_lock_v1.json
 ├── src/
-│   └── pipeline scripts, endpoint audit, and aggregate plotting helper
+│   └── pipeline scripts, endpoint audit, Stage 6 transforms/evaluators, and prediction reconciliation
 ├── docs/
 │   ├── analysis_protocol.md
 │   ├── analysis_audit.md
 │   ├── protocol_lock_v1.md
 │   ├── data_preparation.md
+│   ├── contrast_rotation_extension.md
+│   ├── EXTRA_CREDIT_STATUS.md
 │   └── THIRD_PARTY_NOTICES.md
+├── tests/
+│   └── test_contrast_rotation.py
 ├── examples/
 │   └── synthetic_smoke_test.py
 └── results/aggregate/
     ├── final_report.md
-    ├── aggregate CSV/JSON tables
+    ├── aggregate CSV/JSON tables, including reconciled CLAHE/rotation predictions, paired comparisons, and quality checks
     └── figures/
 ```
 
