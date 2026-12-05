@@ -208,7 +208,7 @@ MPLBACKEND=Agg .venv/bin/python src/plot_aggregate_results.py \
   --aggregate-dir results/aggregate
 ```
 
-Do not add the participant-level prediction input or other `runs/` files to Git.
+
 
 ## Repository contents, limitations, attribution, and license
 
