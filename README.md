@@ -1,5 +1,4 @@
-# Same Mammogram, Different Marker
-<img width="776" height="93" alt="image" src="https://github.com/user-attachments/assets/c09119c6-e78e-48a7-9873-86191ef5cee8" />
+# <img width="776" height="93" alt="image" src="https://github.com/user-attachments/assets/c09119c6-e78e-48a7-9873-86191ef5cee8" />
 
 
 Exploratory mammography AI reliability study using marker redraws, matched sham edits, and participant-disjoint evaluation on CBIS-DDSM.
